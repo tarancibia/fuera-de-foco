@@ -1,0 +1,319 @@
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Reporte de Desenfoque de Cámaras</title>
+        <style>
+            body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; background-color: #f5f7fa; color: #333; }
+            h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+            table { border-collapse: collapse; width: 100%; margin-top: 20px; background-color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+            th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+            th { background-color: #34495e; color: #fff; }
+            tr:hover { background-color: #f1f1f1; }
+            .status-ok { color: #27ae60; font-weight: bold; }
+            .status-fail { color: #c0392b; font-weight: bold; }
+            .status-error { color: #bdc3c7; font-weight: bold; font-style: italic; }
+            img { max-width: 250px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+            .summary { background: #fff; padding: 15px; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: inline-block; }
+        </style>
+    </head>
+    <body>
+        <h1>Reporte de Estado de Lentes de Cámaras</h1>
+        <div class="summary">
+            <p><strong>Fecha de Inspección:</strong> 07/04/2026 17:43:51</p>
+            <p><strong>Cámaras Analizadas en Total:</strong> 40</p>
+        </div>
+        
+        <table>
+            <tr>
+                <th>Cámara y Sucursal</th>
+                <th>Datos de Conexión</th>
+                <th>Diagnóstico</th>
+                <th>Evidencia Fotográfica</th>
+            </tr>
+    
+            <tr>
+                <td><strong>Domo 013</strong></td>
+                <td>IP: 192.168.115.111<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174052.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 014</strong></td>
+                <td>IP: 192.168.115.137<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174055.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 015</strong></td>
+                <td>IP: 192.168.115.63<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174100.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 017</strong></td>
+                <td>IP: 192.168.100.67<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174104.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 019</strong></td>
+                <td>IP: 192.168.109.72<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174105.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 022</strong></td>
+                <td>IP: 192.168.109.88<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174112.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 103</strong></td>
+                <td>IP: 192.168.100.153<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174123.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo Teatro</strong></td>
+                <td>IP: 192.168.105.183<br><small style='color:#7f8c8d'>Marca: Hikvision DS-2DE4220W-AE</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174141.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Fija  177</strong></td>
+                <td>IP: 192.168.115.103<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174144.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Fija 084</strong></td>
+                <td>IP: 192.168.105.230<br><small style='color:#7f8c8d'>Marca: Hikvision DS-2CD1323-G0I</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174157.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Fija 134</strong></td>
+                <td>IP: 192.168.115.125<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174200.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Fija 100</strong></td>
+                <td>IP: 192.168.108.16<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174202.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Fija 098</strong></td>
+                <td>IP: 192.168.115.80<br><small style='color:#7f8c8d'>Marca: Dahua DH-IPC-HDBW1431EN-S</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174205.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Fija 176</strong></td>
+                <td>IP: 192.168.115.202<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174207.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Fija 961</strong></td>
+                <td>IP: 192.168.105.136<br><small style='color:#7f8c8d'>Marca: ONVIF Conformant Device</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174228.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Hosp. Norte 1</strong></td>
+                <td>IP: 192.168.102.225<br><small style='color:#7f8c8d'>Marca: Hikvision DS-2CD1023-G0I</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174239.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Planta Potabilizadora 1</strong></td>
+                <td>IP: 172.20.127.236<br><small style='color:#7f8c8d'>Marca: Dahua DHI-XVR5104-HS</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174245.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Planta Potabilizadora 2</strong></td>
+                <td>IP: 172.20.127.236<br><small style='color:#7f8c8d'>Marca: Dahua DHI-XVR5108-HS</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174255.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Transito 7</strong></td>
+                <td>IP: 192.168.105.122<br><small style='color:#7f8c8d'>Marca: Hikvision DS-2CD1023-G0I</small></td>
+                <td class='status-fail'>DESENFOCADA 🚨</td>
+                <td><img src='alertas/alerta_CAM_20260407_174313.jpg' alt='Evidencia'></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 016</strong></td>
+                <td>IP: 192.168.115.73<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 018</strong></td>
+                <td>IP: 192.168.100.68<br><small style='color:#7f8c8d'>Marca: Hikvision DS-2DE5230W-AE</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 020</strong></td>
+                <td>IP: 192.168.100.70<br><small style='color:#7f8c8d'>Marca: Dahua DH-SD50232XA-HNR</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 021</strong></td>
+                <td>IP: 192.168.109.93<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 023</strong></td>
+                <td>IP: 192.168.100.73<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 067</strong></td>
+                <td>IP: 192.168.109.57<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 080</strong></td>
+                <td>IP: 192.168.115.104<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 331</strong></td>
+                <td>IP: 192.168.110.38<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Fija 962</strong></td>
+                <td>IP: 192.168.105.129<br><small style='color:#7f8c8d'>Marca: Hikvision DS-2CD1023-G0I</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Fija 963</strong></td>
+                <td>IP: 192.168.105.134<br><small style='color:#7f8c8d'>Marca: Cygnus IPC-2M-DWS</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Domo 024</strong></td>
+                <td>IP: 192.168.100.74<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Fija 916</strong></td>
+                <td>IP: 192.168.105.184<br><small style='color:#7f8c8d'>Marca: Hikvision DS-2CD1023-G0I</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Sistema Viejo D005</strong></td>
+                <td>IP: 192.168.103.205<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Sistema Viejo D008</strong></td>
+                <td>IP: 192.168.115.126<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Sistema Viejo D011</strong></td>
+                <td>IP: 192.168.105.78<br><small style='color:#7f8c8d'>Marca: Hikvision Generic Model</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Sistema Viejo D012</strong></td>
+                <td>IP: 192.168.110.112<br><small style='color:#7f8c8d'>Marca: Hikvision DS-2DE7232IW-AE</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Transito 6</strong></td>
+                <td>IP: 192.168.105.124<br><small style='color:#7f8c8d'>Marca: Cygnus IPC-2M-DWS</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Transito 5</strong></td>
+                <td>IP: 192.168.105.123<br><small style='color:#7f8c8d'>Marca: Cygnus IPC-2M-DWS</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Viaducto Nacion 4</strong></td>
+                <td>IP: 192.168.109.133<br><small style='color:#7f8c8d'>Marca: Hikvision DS-2CD1023-G0I</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Viaducto Nacion 3</strong></td>
+                <td>IP: 192.168.109.132<br><small style='color:#7f8c8d'>Marca: ONVIF Conformant Device</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+            <tr>
+                <td><strong>Viaducto Nacion 2</strong></td>
+                <td>IP: 192.168.109.134<br><small style='color:#7f8c8d'>Marca: ONVIF Conformant Device</small></td>
+                <td class='status-ok'>OK ✅</td>
+                <td><span style='color:#ccc'>-</span></td>
+            </tr>
+        
+        </table>
+    </body>
+    </html>
+    

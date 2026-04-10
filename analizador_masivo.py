@@ -5,6 +5,7 @@ import os
 
 import blur_detector
 import gestor_registro
+import scene_detector
 
 # ========== CONFIGURACIÓN ==========
 MAX_CAMARAS_SIMULTANEAS = 5    
@@ -223,6 +224,19 @@ def menu_opcion_2():
     else:
         print("❌ Opción inválida.")
 
+def menu_opcion_3():
+    print("\n--- DETECCIÓN DE CÁMARA CORRIDA (PRUEBA MANUAL) ---")
+    ref_img = input("Ingrese la ruta de la foto de REFERENCIA: ").strip()
+    if not ref_img:
+        return
+        
+    act_img = input("Ingrese la ruta de la foto ACTUAL: ").strip()
+    if not act_img:
+        return
+        
+    print("\nProcesando imágenes con algoritmo ORB...")
+    scene_detector.check_scene_shift(ref_img, act_img)
+
 def main():
     while True:
         print("\n" + "="*50)
@@ -230,15 +244,18 @@ def main():
         print("="*50)
         print("1. Analizar una sola cámara en vivo (Ingrese IP)")
         print("2. Ver listado y/o Analizar cámaras de servidores")
-        print("3. Salir")
+        print("3. Detección manual de cambio de escena (cámara corrida)")
+        print("4. Salir")
         
-        opcion = input("\nSeleccione una opción (1-3): ").strip()
+        opcion = input("\nSeleccione una opción (1-4): ").strip()
         
         if opcion == "1":
             menu_opcion_1()
         elif opcion == "2":
             menu_opcion_2()
-        elif opcion == "3" or opcion == "q" or opcion == "0":
+        elif opcion == "3":
+            menu_opcion_3()
+        elif opcion == "4" or opcion == "q" or opcion == "0":
             print("Saliendo del programa...")
             break
         else:
