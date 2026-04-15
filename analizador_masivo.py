@@ -225,17 +225,19 @@ def menu_opcion_2():
         print("❌ Opción inválida.")
 
 def menu_opcion_3():
-    print("\n--- DETECCIÓN DE CÁMARA CORRIDA (PRUEBA MANUAL) ---")
-    ref_img = input("Ingrese la ruta de la foto de REFERENCIA: ").strip()
-    if not ref_img:
+    print("\n--- MONITOREO DE CÁMARA CORRIDA EN VIVO ---")
+    ip_or_rtsp = input("Ingrese la IP o enlace RTSP de la cámara: ").strip()
+    if not ip_or_rtsp:
         return
-        
-    act_img = input("Ingrese la ruta de la foto ACTUAL: ").strip()
-    if not act_img:
-        return
-        
-    print("\nProcesando imágenes con algoritmo ORB...")
-    scene_detector.check_scene_shift(ref_img, act_img)
+
+    if ip_or_rtsp.startswith("rtsp://") or ip_or_rtsp.startswith("http://"):
+        rutas = [ip_or_rtsp]
+    else:
+        print(f"Generando combinaciones RTSP para la IP: {ip_or_rtsp}...")
+        rutas = gestor_registro.generar_rutas_rtsp(ip_or_rtsp)
+
+    print("\nIniciando conexión para protección de montaje en vivo...")
+    scene_detector.check_camera_shift_live(rutas)
 
 def main():
     while True:
@@ -244,7 +246,7 @@ def main():
         print("="*50)
         print("1. Analizar una sola cámara en vivo (Ingrese IP)")
         print("2. Ver listado y/o Analizar cámaras de servidores")
-        print("3. Detección manual de cambio de escena (cámara corrida)")
+        print("3. Monitoreo en vivo de cámara corrida (Ingrese IP)")
         print("4. Salir")
         
         opcion = input("\nSeleccione una opción (1-4): ").strip()

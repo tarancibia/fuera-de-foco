@@ -135,6 +135,131 @@ def check_scene_shift(ref_image_path, actual_image_path, threshold_similitud=0.2
 
     return ha_cambiado
 
+def check_camera_shift_live(camera_id, threshold_similitud=0.20, threshold_traslacion=30.0, threshold_zoom=0.03):
+    print(f"\nIniciando conexión de cámara...")
+    
+    cap = None
+    if isinstance(camera_id, list):
+        for url in camera_id:
+            os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp|timeout;5000000"
+            cap = cv2.VideoCapture(url, cv2.CAP_FFMPEG)
+            if cap.isOpened():
+                ret, _ = cap.read()
+                if ret:
+                    print(f"  ✅ Conectado exitosamente con credencial detectada.")
+                    break
+            if cap is not None:
+                cap.release()
+    else:
+        cap = cv2.VideoCapture(camera_id)
+        
+    if cap is None or not cap.isOpened():
+        print("  ❌ Error: No se pudo abrir la cámara. Revisa credenciales o red.")
+        return False
+
+    print("\n[LIVE] Extrayendo el PRIMER FRAME válido como REFERENCIA. Por favor espera...")
+    ref_frame = None
+    for i in range(10): # Intentar hasta 10 veces por si hay frames vacíos al inicio
+        ret, frame = cap.read()
+        if ret and frame is not None:
+            ref_frame = frame
+            break
+
+    if ref_frame is None:
+        print("  ❌ Error: La cámara devuelve un stream vacío.")
+        cap.release()
+        return False
+
+    dim = (800, 600)
+    img_ref = cv2.resize(ref_frame, dim)
+    img_ref_gray = cv2.cvtColor(img_ref, cv2.COLOR_BGR2GRAY)
+    
+    orb = cv2.ORB_create(nfeatures=1000)
+    kp1, des1 = orb.detectAndCompute(img_ref_gray, None)
+    
+    if des1 is None:
+        print("  ❌ Error: No se detectan características en el lugar. Apunta a una zona con más objetos.")
+        cap.release()
+        return False
+        
+    puntos_referencia = len(kp1)
+    
+    print("\nPresiona la tecla 'q' en la ventana de video para finalizar el monitoreo libremente.")
+    cv2.namedWindow('Monitoreo en Vivo (RTSP) - Presiona Q para salir', cv2.WINDOW_NORMAL)
+    cv2.resizeWindow('Monitoreo en Vivo (RTSP) - Presiona Q para salir', 1280, 480)
+
+    # Evitamos imprimir las métricas matemáticas frenéticamente limitando la consola:
+    frame_count = 0
+    
+    while True:
+        ret, frame_act = cap.read()
+        if not ret:
+            print("\n  ❌ Error al leer el flujo RTSP. Pérdida de conexión.")
+            break
+            
+        img_act = cv2.resize(frame_act, dim)
+        img_act_gray = cv2.cvtColor(img_act, cv2.COLOR_BGR2GRAY)
+        
+        kp2, des2 = orb.detectAndCompute(img_act_gray, None)
+        
+        ha_cambiado = True # Asumimos que cambió si no logra hacer match
+        porcentaje_similitud = 0
+        desplazamiento_promedio = 0.0
+        escala_zoom = 1.0
+        
+        matches = []
+        if des2 is not None:
+            bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
+            matches = bf.match(des1, des2)
+            matches = sorted(matches, key=lambda x: x.distance)
+            
+            num_matches = len(matches)
+            porcentaje_similitud = num_matches / puntos_referencia
+            
+            ha_cambiado = porcentaje_similitud < threshold_similitud
+            
+            if num_matches > 10:
+                src_pts = np.float32([kp1[m.queryIdx].pt for m in matches[:200]]).reshape(-1, 1, 2)
+                dst_pts = np.float32([kp2[m.trainIdx].pt for m in matches[:200]]).reshape(-1, 1, 2)
+                M, _ = cv2.estimateAffinePartial2D(src_pts, dst_pts)
+                
+                if M is not None:
+                    escala_zoom = math.sqrt(M[0,0]**2 + M[1,0]**2)
+                    tx, ty = M[0, 2], M[1, 2]
+                    desplazamiento_promedio = math.hypot(tx, ty)
+                    
+                    if desplazamiento_promedio > threshold_traslacion: ha_cambiado = True
+                    if escala_zoom < (1.0 - threshold_zoom) or escala_zoom > (1.0 + threshold_zoom): ha_cambiado = True
+
+        # Renderizar Visual (cada iteración)
+        top_matches = matches[:50]
+        matched_img = cv2.drawMatches(img_ref_gray, kp1, img_act_gray, kp2, top_matches, None, flags=cv2.DrawMatchesFlags_NOT_DRAW_SINGLE_POINTS)
+        
+        # Superponer texto de resultado
+        color = (0, 0, 255) if ha_cambiado else (0, 255, 0)
+        texto_estado = "ALARMA: CAMARA CORRIDA" if ha_cambiado else "OK: ESCENA CORRECTA"
+        
+        cv2.putText(matched_img, f"Estado: {texto_estado}", (20, 50), cv2.FONT_HERSHEY_SIMPLEX, 1.2, color, 3)
+        cv2.putText(matched_img, f"Similitud ORB: {porcentaje_similitud*100:.1f}%", (20, 100), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (255, 255, 255), 2)
+        cv2.putText(matched_img, f"Traslacion: {desplazamiento_promedio:.1f}x Zoom: {escala_zoom:.3f}x", (20, 150), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (200, 200, 200), 2)
+
+        if ha_cambiado:
+            # Imprimir consola solo a veces para no hacer spam si hubo un cambio
+            if frame_count % 10 == 0:
+                print(f"\r[ALERTA] Desviacion visual detectada (Tras: {desplazamiento_promedio:.1f}px | Zoom: {escala_zoom:.3f}x)          ", end="", flush=True)
+
+        cv2.imshow('Monitoreo en Vivo (RTSP) - Presiona Q para salir', matched_img)
+        
+        frame_count += 1
+        
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            print("\nMonitoreo cancelado por el usuario.")
+            break
+
+    cap.release()
+    cv2.destroyAllWindows()
+    return False
+
 if __name__ == "__main__":
     if len(sys.argv) == 3:
         check_scene_shift(sys.argv[1], sys.argv[2])
